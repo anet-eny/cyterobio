@@ -143,5 +143,5 @@ Copy the `headers()` block from the reference project's `next.config.ts` (nosnif
 - Use `@apply`. Write Tailwind classes directly in JSX.
 - Use `:root` for design tokens. Always `@theme`.
 - Use arbitrary hex colors or hardcoded section padding.
-- Edit or delete `AGENTS.md`.
+- Edit or delete `AGENTS.md`. (Its Next.js `<!-- BEGIN/END:nextjs-agent-rules -->` markers were removed on purpose and `next.config.ts` has `agentRules: false`; otherwise `next dev` rewrites or deletes the file. Do not add the markers back or remove `agentRules: false`.)
 - Skip `rm -rf .next` when tokens are not resolving.
