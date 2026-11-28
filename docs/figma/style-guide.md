@@ -63,13 +63,14 @@ background-clip: text;
 | Stop | Hex | oklch | Token |
 | ---- | --- | ----- | ----- |
 | 18.62 % | #D5D9E3 | oklch(0.885 0.014 268.5) | = `neutral-200` |
-| 98.07 % | #636D8B | oklch(0.5378 0.0487 270.35) | no token → **in code replaced by `neutral-300`** (#A3AABB), see below |
+| 98.07 % | #636D8B | oklch(0.5378 0.0487 270.35) | no token → **in code replaced by `neutral-500`** (#6B7388), see below |
 
 - Shape: ellipse 111.83 % × 129.52 % of the text box, centered at 10.74 % / 117.82 % (below the bottom-left corner). → Light at the bottom left, darker towards the top right.
 - Figma warns the gradient uses a rotation that CSS cannot express; the CSS above is an approximation. Verify visually against the screenshots.
 - The percentages are relative to the element's box, so the element must hug the text (`width: fit-content`), otherwise the gradient stretches across the whole container.
 - Contrast (WCAG): #D5D9E3 is 13.0:1 on `neutral-900` and 6.4:1 on `primary-700`; Figma's dark stop #636D8B is 3.6:1 on `neutral-900` but only **1.75:1 on `primary-700`** (WCAG large text needs 3:1).
-- **Deviation from Figma (decided by the designer):** the dark stop is `neutral-300` (#A3AABB, 7.9:1 on `neutral-900`, 3.9:1 on `primary-700`) instead of #636D8B, for contrast. No new color token.
+- **Deviation from Figma (decided by the designer):** the dark stop is the existing token `neutral-500` (#6B7388, close to #636D8B; 3.9:1 on `neutral-900`, 1.9:1 on `primary-700`). No new color token.
+  - History: first `neutral-300` (#A3AABB) for contrast; the designer then asked for a darker, more pronounced gradient → `neutral-500`, and for more of the light color → light stop moved from 18.62 % to **45 %** (dark stop stays at 98.07 %). Readability of the hero heading is helped by its blurred text panel; check other headings per section.
 - Code: token `--background-image-heading-gradient` + `@utility heading-gradient` (`width: fit-content`, gradient, `background-clip: text`, `color: transparent`; no fallback color). Included in the `heading1Alt`, `heading2` and `heading2Alt` class strings in `src/lib/typography.ts`.
 - Contrast is checked visually per section while building; report if the top-right part is hard to read.
 

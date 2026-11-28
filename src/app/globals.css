@@ -40,11 +40,11 @@
 
   /* Heading gradient (text fill) → used by the heading-gradient utility.
      Figma: radial-gradient(111.83% 129.52% at 10.74% 117.82%, #D5D9E3 18.62%, #636D8B 98.07%).
-     Dark stop changed to neutral-300 for contrast (see docs/figma/style-guide.md). */
+     Dark stop is the token neutral-500 instead of #636D8B, light stop moved to 45 % (see docs/figma/style-guide.md). */
   --background-image-heading-gradient: radial-gradient(
     111.83% 129.52% at 10.74% 117.82%,
-    var(--color-neutral-200) 18.62%,
-    var(--color-neutral-300) 98.07%
+    var(--color-neutral-200) 45%,
+    var(--color-neutral-500) 98.07%
   );
 
   /* Soft glow behind molecules → class bg-glow.
