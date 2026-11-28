@@ -47,6 +47,14 @@
     var(--color-neutral-300) 98.07%
   );
 
+  /* Soft glow behind molecules → class bg-glow.
+     Figma: Ellipse 1, primary-500, layer blur 190 – done as a radial gradient, no filter: blur(). */
+  --background-image-glow: radial-gradient(
+    closest-side,
+    var(--color-primary-500),
+    transparent
+  );
+
   /* Section vertical padding (py-section): 48px at 375px → 64px at 1280px */
   --spacing-section: clamp(3rem, 2.5856rem + 1.768vw, 4rem);
 }

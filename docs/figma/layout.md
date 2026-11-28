@@ -79,6 +79,12 @@ In Figma the Hero background is the `base` rounded-rectangle 1440 × 866 [M]; ot
 - Glow: see Glows.
 - `nanodsf_curve_axes 2` (chart) is hidden in Figma [M] → **not used** [D].
 - **Image `hero_img_VEGF_v04`** is a page-level layer (not inside Hero): x 296, y −82, 1193 × 1193 [M] (page coordinates). It reaches behind the Nav and to the right edge of the frame. File: `hero_img_VEGF_v04.png`.
+- **Implementation notes [D]:**
+  - The **dashed border is dropped on purpose.** CSS `border-dashed` cannot match the Figma dash length, and from 800 px the text overlaps the molecule, so readability matters more. Instead the text block has a semi-transparent panel (`bg-neutral-500/10`, `backdrop-blur-md`, rounded corners; the background value was tuned manually by the designer).
+  - The Figma layout (text and molecule side by side, molecule over the navbar and past the right edge) starts at 800 px and scales with the viewport up to 1440 px. Below 800 px the text is on top and the molecule below it, pulled up so its top half sits behind the blurred text panel.
+  - The molecule is shifted right compared to Figma on request: from 800 px by 60 px at 1440 (left 356 instead of 296, scaled with the viewport), below 800 px its center is at 60 % instead of 50 %.
+  - The subtitle uses Heading 3 (24 px, matches the 562 × 30 box) in `primary-100`.
+  - The glow is 55 % of the molecule width (Figma ≈ 61 %), tuned visually with the designer.
 
 ### 3. Our services (149:216)
 - Background `neutral-900` [D].
