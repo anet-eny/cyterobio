@@ -9,6 +9,18 @@ Single-page landing page built from a Figma prototype.
 - Convention reference (read-only): `../fibralis`. Take its structure and conventions, **not** its content, colors or copy. Do not modify it.
 - Images: originals are in `_assets/`. Move them to `public/images/`.
 
+## Design references (read before building a section)
+
+Do not call Figma for these, everything is saved in `docs/figma/`:
+
+- `docs/figma/screens/` – 1:1 screenshots of each section (`hero.png`, `our-services.png`, …) and card components (`service-card.png`, `product-card.png`, `workflow-card.png`).
+- `docs/figma/layout.md` – section order, coordinates, sizes, backgrounds, images, content.
+- `docs/figma/style-guide.md` – colors, gradients, text styles.
+
+Before building a section, read its screenshot plus the relevant parts of `layout.md` and `style-guide.md`. Read only the image(s) for the section you are building, never all screenshots at once.
+
+Card effects (ellipses, glow, masked border) are fine-tuned after the build; the first version only approximates them.
+
 ## Stack
 
 Next.js (latest via `create-next-app`) · TypeScript · Tailwind v4 · App Router
