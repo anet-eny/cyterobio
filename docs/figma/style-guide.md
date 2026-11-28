@@ -47,11 +47,39 @@ Tailwind v4: define them in `@theme` under the `--background-image-*` namespace 
 
 Usage: `bg-gradient-1`, `bg-gradient-2`. (`360deg` = `to top`, `180deg` = `to bottom`.)
 
+## Heading gradient (text fill)
+
+Figma style "Heading gradient" – a radial gradient used as the **text fill** (not a background). Supplied by the designer from Figma's CSS export (MCP not used).
+
+Used on: **Hero headline** (Heading 1 Alt), **Heading 2** (section headings like "OUR SERVICES"), **Heading 2 Alt** ("Want to work with us?").
+
+```css
+background: radial-gradient(111.83% 129.52% at 10.74% 117.82%, #D5D9E3 18.62%, #636D8B 98.07%);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+```
+
+| Stop | Hex | oklch | Token |
+| ---- | --- | ----- | ----- |
+| 18.62 % | #D5D9E3 | oklch(0.885 0.014 268.5) | = `neutral-200` |
+| 98.07 % | #636D8B | oklch(0.5378 0.0487 270.35) | no token → **in code replaced by `neutral-300`** (#A3AABB), see below |
+
+- Shape: ellipse 111.83 % × 129.52 % of the text box, centered at 10.74 % / 117.82 % (below the bottom-left corner). → Light at the bottom left, darker towards the top right.
+- Figma warns the gradient uses a rotation that CSS cannot express; the CSS above is an approximation. Verify visually against the screenshots.
+- The percentages are relative to the element's box, so the element must hug the text (`width: fit-content`), otherwise the gradient stretches across the whole container.
+- Contrast (WCAG): #D5D9E3 is 13.0:1 on `neutral-900` and 6.4:1 on `primary-700`; Figma's dark stop #636D8B is 3.6:1 on `neutral-900` but only **1.75:1 on `primary-700`** (WCAG large text needs 3:1).
+- **Deviation from Figma (decided by the designer):** the dark stop is `neutral-300` (#A3AABB, 7.9:1 on `neutral-900`, 3.9:1 on `primary-700`) instead of #636D8B, for contrast. No new color token.
+- Code: token `--background-image-heading-gradient` + `@utility heading-gradient` (`width: fit-content`, gradient, `background-clip: text`, `color: transparent`; no fallback color). Included in the `heading1Alt`, `heading2` and `heading2Alt` class strings in `src/lib/typography.ts`.
+- Contrast is checked visually per section while building; report if the top-right part is hard to read.
+
+**Line height:** the hero headline CSS has `line-height: 94px` (= 1.306 at 72px), while the style guide reported Heading 1 Alt with line-height 100 %. Box height 188px = 2 × 94px. **Decided:** Heading 1 Alt uses `leading-[1.3]`. (Resolved)
+
 ## Text styles
 
 | Figma style   | Font           | Size  | Weight | Line height | Letter-spacing |
 | ------------- | -------------- | ----- | ------ | ----------- | -------------- |
-| Heading 1 Alt | IBM Plex Serif | 72 px | 600    | 100 %       | 0              |
+| Heading 1 Alt | IBM Plex Serif | 72 px | 600    | 1.3 (94 px, see Heading gradient) | 0 |
 | Heading 1     | Outfit         | 48 px | 600    | 100 %       | 0              |
 | Heading 2     | Outfit         | 36 px | 400    | 100 %       | 0              |
 | Heading 2 Alt | IBM Plex Serif | 32 px | 600    | 100 %       | 0              |

@@ -38,6 +38,15 @@
     var(--color-primary-700)
   ); /* Figma: 180deg, #0F1420 0% → #3B486D 100% */
 
+  /* Heading gradient (text fill) → used by the heading-gradient utility.
+     Figma: radial-gradient(111.83% 129.52% at 10.74% 117.82%, #D5D9E3 18.62%, #636D8B 98.07%).
+     Dark stop changed to neutral-300 for contrast (see docs/figma/style-guide.md). */
+  --background-image-heading-gradient: radial-gradient(
+    111.83% 129.52% at 10.74% 117.82%,
+    var(--color-neutral-200) 18.62%,
+    var(--color-neutral-300) 98.07%
+  );
+
   /* Section vertical padding (py-section): 48px at 375px → 64px at 1280px */
   --spacing-section: clamp(3rem, 2.5856rem + 1.768vw, 4rem);
 }
@@ -56,6 +65,15 @@
   max-width: calc(77.5rem + 2 * var(--container-gutter));
   margin-inline: auto;
   padding-inline: var(--container-gutter);
+}
+
+/* Gradient text for Heading 1 Alt (hero), Heading 2 and Heading 2 Alt.
+   fit-content: the gradient is sized to the text box, not the whole container. */
+@utility heading-gradient {
+  width: fit-content;
+  background-image: var(--background-image-heading-gradient);
+  background-clip: text;
+  color: transparent;
 }
 
 @layer base {
