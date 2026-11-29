@@ -1,3 +1,4 @@
+import About from "@/components/about";
 import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
 import Portfolio from "@/components/portfolio";
@@ -13,6 +14,7 @@ export default function Home() {
         <Services />
         <WaveDivider />
         <Portfolio />
+        <About />
       </main>
     </>
   );
