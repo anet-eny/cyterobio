@@ -25,7 +25,7 @@ export default function WaveDivider({ mirrored = false }: WaveDividerProps) {
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         focusable="false"
-        className={`dashed-line -ml-[6.56%] h-full w-[111.94%] text-primary-700 ${
+        className={`dashed-line ml-[-6.56%] h-full w-[111.94%] text-primary-700 ${
           mirrored ? "scale-x-[-1]" : ""
         }`}
       >
