@@ -20,7 +20,13 @@ export default function Hero() {
   return (
     <section className="relative overflow-x-clip bg-gradient-1 pt-section min-[800px]:min-h-[min(60.14vw,54.125rem)] min-[800px]:pb-section">
       <div className="container">
-        <div className="relative z-20 w-fit rounded-[2rem] bg-neutral-500/10 p-6 backdrop-blur-md lg:p-8 min-[800px]:ml-[min(6.25vw,5.625rem)]">
+        <div className="relative z-20 w-fit p-6 lg:p-8 min-[800px]:ml-[min(6.25vw,5.625rem)]">
+          {/* Blur in its own layer behind the text: background-clip: text inside an element
+              with backdrop-filter sometimes disappears in Chrome after scroll or resize. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 rounded-[2rem] bg-neutral-500/10 backdrop-blur-md"
+          />
           <h1 className={heading1Alt}>
             Let us design
             <br />
