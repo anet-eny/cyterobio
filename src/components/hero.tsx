@@ -18,7 +18,7 @@ import { heading1Alt, heading3 } from "@/lib/typography";
  */
 export default function Hero() {
   return (
-    <section className="relative overflow-x-clip bg-gradient-1 py-section min-[800px]:min-h-[min(60.14vw,54.125rem)]">
+    <section className="relative overflow-x-clip bg-gradient-1 pt-section min-[800px]:min-h-[min(60.14vw,54.125rem)] min-[800px]:pb-section">
       <div className="container">
         <div className="relative z-20 w-fit rounded-[2rem] bg-neutral-500/10 p-6 backdrop-blur-md lg:p-8 min-[800px]:ml-[min(6.25vw,5.625rem)]">
           <h1 className={heading1Alt}>
