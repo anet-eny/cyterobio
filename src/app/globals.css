@@ -57,6 +57,9 @@
 
   /* Section vertical padding (py-section): 48px at 375px → 64px at 1280px */
   --spacing-section: clamp(3rem, 2.5856rem + 1.768vw, 4rem);
+
+  /* Wave divider height (h-divider): 72px at 375px → 132px at 1280px (Figma 132.2) */
+  --spacing-divider: clamp(4.5rem, 2.9464rem + 6.6298vw, 8.25rem);
 }
 
 /* Fonts come from next/font variables set on <html> in layout.tsx */
@@ -82,6 +85,23 @@
   background-image: var(--background-image-heading-gradient);
   background-clip: text;
   color: transparent;
+}
+
+/* Dashed SVG lines (dividers, workflow connector). Put on the <svg>; color via text-* (currentColor).
+   Figma: 7px stroke, 13px dash / 13px gap, round caps. The stroke properties are inherited
+   by the path; vector-effect is not, so it is set on the path. It keeps stroke width and dashes
+   in screen pixels however much the SVG (viewBox 0 0 100 100, preserveAspectRatio none) is stretched. */
+@utility dashed-line {
+  fill: none;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 7px;
+  stroke-dasharray: 13px 13px;
+  stroke-linecap: round;
+
+  & path {
+    vector-effect: non-scaling-stroke;
+  }
 }
 
 @layer base {

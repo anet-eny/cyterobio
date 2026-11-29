@@ -2,6 +2,7 @@ import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
 import Portfolio from "@/components/portfolio";
 import Services from "@/components/services";
+import WaveDivider from "@/components/ui/wave-divider";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
+        <WaveDivider />
         <Portfolio />
       </main>
     </>
