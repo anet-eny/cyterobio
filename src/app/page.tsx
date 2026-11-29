@@ -1,5 +1,6 @@
 import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
+import Portfolio from "@/components/portfolio";
 import Services from "@/components/services";
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
+        <Portfolio />
       </main>
     </>
   );
