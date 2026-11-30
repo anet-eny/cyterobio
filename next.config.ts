@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Keep our own AGENTS.md untouched: stop `next dev` from writing its managed block into it.
   agentRules: false,
+  images: {
+    // 90 for the large molecule renders (hero, about): at the default 75 the WebP shows blocks and smearing on the spheres.
+    qualities: [75, 90],
+  },
   turbopack: {
     rules: {
       "*.css": {

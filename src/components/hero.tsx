@@ -45,8 +45,9 @@ export default function Hero() {
           <Image
             src="/images/hero-vegf.png"
             alt="3D model of a VEGF protein molecule"
-            width={1920}
-            height={1920}
+            width={2400}
+            height={2400}
+            quality={90}
             sizes="(min-width: 800px) min(83vw, 1193px), min(115vw, 640px)"
             preload
             className="relative h-auto w-full"

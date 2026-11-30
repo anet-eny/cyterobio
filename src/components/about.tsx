@@ -54,8 +54,9 @@ export default function About() {
         <Image
           src="/images/about-tgfb3.png"
           alt="3D model of a TGF-β3 protein molecule"
-          width={1920}
-          height={1920}
+          width={2400}
+          height={2400}
+          quality={90}
           sizes="(min-width: 1024px) min(72.5vw, 1044px), min(100vw, 640px)"
           className="relative h-auto w-full"
         />
