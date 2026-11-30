@@ -1,4 +1,5 @@
 import WorkflowCard from "@/components/ui/workflow-card";
+import WorkflowConnector from "@/components/ui/workflow-connector";
 import { heading2 } from "@/lib/typography";
 
 /*
@@ -11,6 +12,8 @@ import { heading2 } from "@/lib/typography";
  *   Left cards: a · S, right cards: 380px + b · S, with a / b taken from Figma.
  *   So the layout is exact at 1440px, scales smoothly down to 1024px (S = 196px) and the cards
  *   that overlap vertically (1/2, 3/4) always keep a gap of ≈ 0.39 · S between them.
+ * The connector (ui/workflow-connector.tsx) sits before the <ol> in a shared relative wrapper,
+ * positioned with the same formulas, so the cards cover it.
  * Below lg: one stacked column, no connector.
  */
 const steps = [
@@ -81,20 +84,23 @@ export default function HowWeWork() {
           How we work together
         </h2>
 
-        <ol className="mx-auto mt-12 flex max-w-xl flex-col gap-6 lg:relative lg:mt-28 lg:block lg:h-[82.25rem] lg:max-w-none">
-          {steps.map((step) => (
-            <li
-              key={step.title}
-              className={`lg:absolute lg:w-[23.75rem] ${step.position}`}
-            >
-              <WorkflowCard
-                title={step.title}
-                text={step.text}
-                points={step.points}
-              />
-            </li>
-          ))}
-        </ol>
+        <div className="relative mt-12 lg:mt-28">
+          <WorkflowConnector />
+          <ol className="mx-auto flex max-w-xl flex-col gap-6 lg:relative lg:block lg:h-[82.25rem] lg:max-w-none">
+            {steps.map((step) => (
+              <li
+                key={step.title}
+                className={`lg:absolute lg:w-[23.75rem] ${step.position}`}
+              >
+                <WorkflowCard
+                  title={step.title}
+                  text={step.text}
+                  points={step.points}
+                />
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

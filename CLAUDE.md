@@ -122,15 +122,13 @@ The design has three dashed SVG lines. Colors come from tokens (Figma styles "CB
 
 **Dividers:** no JavaScript. Full viewport width (`w-full`), fixed height (about 132 px on desktop, check if it should be lower on mobile). Wrap in `overflow-x-clip` so the bleed never causes a horizontal scrollbar. Each divider is a small component in `src/components/ui/`.
 
-**Workflow connector:** needs JavaScript because it must line up with the cards.
+**Workflow connector:** no JavaScript (decided instead of measuring cards with refs + `ResizeObserver`).
 
-- Client Component (`"use client"`). The section container is `relative`, the SVG is `absolute` inside it.
-- Measure the cards with refs and `getBoundingClientRect()` (relative to the container) and set the SVG's left, top, width and height so the line runs between the card centers shown in Figma.
-- Width and height must be at least 1px, because zero-sized elements are not painted.
-- Recalculate with a `ResizeObserver` on the container, plus the window `resize` event.
-- Check in Figma whether it is one long path through all cards or separate segments between each pair, and build it accordingly. If unclear, ask me.
-- Hidden when the cards stack (small tablet and mobile): `hidden lg:block`. Choose the breakpoint (`md` or `lg`) according to where the card layout stops matching the Figma arrangement, and tell me which one you picked.
-- On mobile and small tablet the cards are simply stacked one under another, with no line.
+- The cards are placed purely in CSS from `lg`: fixed `top` in rem, `left` = constant + k · S, where S = container width − 2 × 380px (see `how-we-work.tsx`). Nothing needs measuring.
+- The connector SVG (`ui/workflow-connector.tsx`) is `absolute` in the same `relative` wrapper as the cards `<ol>`, before it, so the cards cover it. Its `left` and `width` use the same calc() form (left edge follows card 3, right edge card 4), vertically fixed rem. Exact at 1440px, horizontally squeezed on narrower screens (≈ 82 % at 1024px).
+- One continuous path through all cards. Both ends continue 40px under card 1 and card 5, so small shifts stay hidden behind the cards.
+- If the card layout changes, update the connector's calc() values with it (or switch to measuring with JS).
+- Hidden when the cards stack: `hidden lg:block`. On mobile and tablet the cards are simply stacked one under another, with no line.
 
 Test all three at about 375, 768, 1024, 1280 and 1920 px.
 
