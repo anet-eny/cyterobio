@@ -17,7 +17,7 @@ export default function WorkflowCard({
   points,
 }: WorkflowCardProps) {
   return (
-    <article className="relative isolate rounded-[2.5rem] border border-primary-100/30 p-6 lg:min-h-72 lg:px-7 lg:py-8">
+    <article className="relative isolate h-full rounded-[2.5rem] border border-primary-100/30 p-6 lg:min-h-72 lg:px-7 lg:py-8">
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 rounded-[2.5rem] bg-primary-500/60 backdrop-blur-md"

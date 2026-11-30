@@ -14,7 +14,9 @@ import { heading2 } from "@/lib/typography";
  *   that overlap vertically (1/2, 3/4) always keep a gap of ≈ 0.39 · S between them.
  * The connector (ui/workflow-connector.tsx) sits before the <ol> in a shared relative wrapper,
  * positioned with the same formulas, so the cards cover it.
- * Below lg: one stacked column, no connector.
+ * md–lg (768–1023px): two columns, two cards per row, card 5 alone on the left in the third row
+ * (from 768px a column is ≥ 342px, enough for the longest bullet on one or two lines).
+ * Below md: one stacked column. No connector below lg.
  */
 const steps = [
   {
@@ -86,7 +88,7 @@ export default function HowWeWork() {
 
         <div className="relative mt-12 lg:mt-28">
           <WorkflowConnector />
-          <ol className="mx-auto flex max-w-xl flex-col gap-6 lg:relative lg:block lg:h-[82.25rem] lg:max-w-none">
+          <ol className="mx-auto grid max-w-xl gap-6 md:max-w-none md:grid-cols-2 lg:relative lg:block lg:h-[82.25rem]">
             {steps.map((step) => (
               <li
                 key={step.title}
