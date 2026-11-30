@@ -1,5 +1,6 @@
 import About from "@/components/about";
 import Hero from "@/components/hero";
+import HowWeWork from "@/components/how-we-work";
 import Navbar from "@/components/navbar";
 import Portfolio from "@/components/portfolio";
 import Services from "@/components/services";
@@ -15,6 +16,7 @@ export default function Home() {
         <WaveDivider />
         <Portfolio />
         <About />
+        <HowWeWork />
       </main>
     </>
   );
