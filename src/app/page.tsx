@@ -1,4 +1,5 @@
 import About from "@/components/about";
+import Cta from "@/components/cta";
 import Hero from "@/components/hero";
 import HowWeWork from "@/components/how-we-work";
 import Navbar from "@/components/navbar";
@@ -17,6 +18,7 @@ export default function Home() {
         <Portfolio />
         <About />
         <HowWeWork />
+        <Cta />
       </main>
     </>
   );
