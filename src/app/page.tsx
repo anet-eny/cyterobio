@@ -1,5 +1,6 @@
 import About from "@/components/about";
 import Cta from "@/components/cta";
+import Footer from "@/components/footer";
 import Hero from "@/components/hero";
 import HowWeWork from "@/components/how-we-work";
 import Navbar from "@/components/navbar";
@@ -19,7 +20,9 @@ export default function Home() {
         <About />
         <HowWeWork />
         <Cta />
+        <WaveDivider mirrored />
       </main>
+      <Footer />
     </>
   );
 }
