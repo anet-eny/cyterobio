@@ -9,8 +9,8 @@ import { heading3Alt, paragraph } from "@/lib/typography";
  *   Figma blend screen + opacity 0.7 → 70 % alpha; in the border plus-lighter → lightened 50 %.
  * - ellipse 2 "blue": primary-700, 360 × 360 px → 91.8 % × 133.3 %; in the border lightened 40 %.
  * The border is bright only where the ellipses are (see border-shine).
- * Hover (not in Figma, requested by the designer): stronger glow (shadow 32px, primary-100 / 40 %)
- * and a 4px lift; with reduced motion only the glow changes, without a transition.
+ * Hover (not in Figma, requested by the designer): stronger glow (shadow 28px, primary-100 / 30 %)
+ * and a 2px lift; with reduced motion only the glow changes, without a transition.
  * Each card passes only the ellipse positions (left, top in % of the card).
  * Title line-height 1.3 instead of the style's 100 %: matches the two-line titles in the screenshot.
  * Needs "!" because leading-none from heading3Alt has the same specificity and comes later in the CSS.
@@ -47,7 +47,7 @@ export default function ServiceCard({
   return (
     <article
       style={style}
-      className="card-glow card-lines border-shine relative isolate rounded-[2.5rem] bg-neutral-800 p-6 shadow-[0_0_20px] shadow-primary-100/20 transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_0_32px] hover:shadow-primary-100/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0 xl:p-10"
+      className="card-glow card-lines border-shine relative isolate rounded-[2.5rem] bg-neutral-800 p-6 shadow-[0_0_20px] shadow-primary-100/20 transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_0_28px] hover:shadow-primary-100/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0 xl:p-10"
     >
       <div className="relative z-10">
         <h3 className={`${heading3Alt} leading-[1.3]!`}>{title}</h3>
