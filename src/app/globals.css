@@ -26,6 +26,9 @@
   --color-neutral-800: oklch(0.271 0.035 267.7); /* #1F2638 */
   --color-neutral-900: oklch(0.192 0.026 266.6); /* #0F1420 */
 
+  /* Card glow, Figma style "Blend". Not named "blend-*": bg-blend-* is a Tailwind utility. */
+  --color-glow-rose: oklch(0.472 0.1 2); /* #884157 */
+
   /* Gradients → classes bg-gradient-1, bg-gradient-2 */
   --background-image-gradient-1: linear-gradient(
     to top,
@@ -101,6 +104,66 @@
 
   & path {
     vector-effect: non-scaling-stroke;
+  }
+}
+
+/* Card ellipses (Figma: two blurred ellipses, blur 82). Shared by card-glow and border-shine.
+   The card sets the variables, all in % of the card box (left/top = ellipse corner, as in Figma):
+     --e1-left, --e1-top, --e1-w, --e1-h, --e1-color   (same for --e2-*)
+     --e1-alpha    opacity of ellipse 1 in the background (default 100 %)
+     --e1-lighten  how much neutral-100 is mixed into ellipse 1 in the border (default 0 %)
+   No filter: blur() and no mix-blend-mode: each ellipse is a radial gradient 1.4× its Figma size,
+   solid in the middle 15 %, then fading linearly to transparent (≈ the blurred edge). */
+@utility card-glow {
+  background-image:
+    radial-gradient(
+      calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at calc(var(--e1-left) + var(--e1-w) / 2)
+        calc(var(--e1-top) + var(--e1-h) / 2),
+      color-mix(in oklab, var(--e1-color) var(--e1-alpha, 100%), transparent) 15%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--e2-w) * 0.7) calc(var(--e2-h) * 0.7) at calc(var(--e2-left) + var(--e2-w) / 2)
+        calc(var(--e2-top) + var(--e2-h) / 2),
+      var(--e2-color) 15%,
+      transparent
+    );
+}
+
+/* Gradient border + the same ellipses, visible only inside the border (Figma: border-ring mask).
+   ::before covers the card; the mask cuts out the content box, leaving a ring as thick as the padding.
+   Top layer is the white stroke: neutral-100 at 50 % (top) → 10 % (bottom).
+   The card needs position: relative; its content must stay below z-20. */
+@utility border-shine {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    padding: 1.4px;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-neutral-100) 50%, transparent),
+        color-mix(in oklab, var(--color-neutral-100) 10%, transparent)
+      ),
+      radial-gradient(
+        calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at calc(var(--e1-left) + var(--e1-w) / 2)
+          calc(var(--e1-top) + var(--e1-h) / 2),
+        color-mix(in oklab, var(--e1-color), var(--color-neutral-100) var(--e1-lighten, 0%)) 15%,
+        transparent
+      ),
+      radial-gradient(
+        calc(var(--e2-w) * 0.7) calc(var(--e2-h) * 0.7) at calc(var(--e2-left) + var(--e2-w) / 2)
+          calc(var(--e2-top) + var(--e2-h) / 2),
+        var(--e2-color) 15%,
+        transparent
+      );
+    mask-image: linear-gradient(black 0 0), linear-gradient(black 0 0);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude; /* Lightning CSS adds the -webkit- prefixes */
   }
 }
 

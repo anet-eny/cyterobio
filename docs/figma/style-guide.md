@@ -25,6 +25,14 @@ Source: Figma file `XLGAVtqgKObNCMSEj3M4rp`, node `184:211` (Style Guide). Read 
 
 Secondary has only 100, 500 and 700 (no 300).
 
+### Blend (found in the Figma code)
+
+| Figma style | Hex     | oklch                  | Token              |
+| ----------- | ------- | ---------------------- | ------------------ |
+| Blend       | #884157 | oklch(0.472 0.100 2.0) | `--color-glow-rose` |
+
+Not in the Style Guide frame; found in the Figma code of the Service Card (ellipse 1, `mix-blend-mode: screen`, opacity 0.7). Named `glow-rose`, not `blend`, so it does not clash with Tailwind's `bg-blend-*` utilities.
+
 ## Gradients
 
 Values supplied by the designer (MCP did not return them).

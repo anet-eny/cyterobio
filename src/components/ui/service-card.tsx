@@ -1,21 +1,46 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { heading3Alt, paragraph } from "@/lib/typography";
 
 /*
- * Figma: Service Card 392 × 270, padding ~40px, radius ~40px.
- * Card effects (glow in the border, border shine, ellipses) come later as absolute layers
- * inside the article; the content wrapper is z-10 so it stays above them.
+ * Figma: Service Card 392 × 270, padding ~40px, radius 40px, fill neutral-800,
+ * shadow 0 0 20px primary-100 / 20 %.
+ * Effects (see card-glow and border-shine in globals.css):
+ * - ellipse 1 "rose": glow-rose, 360 × 241 px → 91.8 % × 89.3 % of the card,
+ *   Figma blend screen + opacity 0.7 → 70 % alpha; in the border plus-lighter → lightened 30 %.
+ * - ellipse 2 "blue": primary-700, 360 × 360 px → 91.8 % × 133.3 %.
+ * Each card passes only the ellipse positions (left, top in % of the card).
  * Title line-height 1.3 instead of the style's 100 %: matches the two-line titles in the screenshot.
  * Needs "!" because leading-none from heading3Alt has the same specificity and comes later in the CSS.
  */
+type Position = [left: number, top: number];
+
 type ServiceCardProps = {
   title: string;
+  ellipses: { rose: Position; blue: Position };
   children: ReactNode;
 };
 
-export default function ServiceCard({ title, children }: ServiceCardProps) {
+export default function ServiceCard({ title, ellipses, children }: ServiceCardProps) {
+  const style = {
+    "--e1-left": `${ellipses.rose[0]}%`,
+    "--e1-top": `${ellipses.rose[1]}%`,
+    "--e1-w": "91.8%",
+    "--e1-h": "89.3%",
+    "--e1-color": "var(--color-glow-rose)",
+    "--e1-alpha": "70%",
+    "--e1-lighten": "30%",
+    "--e2-left": `${ellipses.blue[0]}%`,
+    "--e2-top": `${ellipses.blue[1]}%`,
+    "--e2-w": "91.8%",
+    "--e2-h": "133.3%",
+    "--e2-color": "var(--color-primary-700)",
+  } as CSSProperties;
+
   return (
-    <article className="relative isolate overflow-hidden rounded-[2.5rem] border border-primary-300/40 bg-primary-700/30 p-6 xl:p-10">
+    <article
+      style={style}
+      className="card-glow border-shine relative isolate rounded-[2.5rem] bg-neutral-800 p-6 shadow-[0_0_20px] shadow-primary-100/20 xl:p-10"
+    >
       <div className="relative z-10">
         <h3 className={`${heading3Alt} leading-[1.3]!`}>{title}</h3>
         <p className={`${paragraph} mt-4`}>{children}</p>
