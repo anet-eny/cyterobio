@@ -27,11 +27,11 @@ Secondary has only 100, 500 and 700 (no 300).
 
 ### Blend (found in the Figma code)
 
-| Figma style | Hex     | oklch                  | Token              |
-| ----------- | ------- | ---------------------- | ------------------ |
-| Blend       | #884157 | oklch(0.472 0.100 2.0) | `--color-glow-rose` |
+| Figma style | Hex     | oklch                  | Token |
+| ----------- | ------- | ---------------------- | ----- |
+| Blend       | #884157 | oklch(0.472 0.100 2.0) | none  |
 
-Not in the Style Guide frame; found in the Figma code of the Service Card (ellipse 1, `mix-blend-mode: screen`, opacity 0.7). Named `glow-rose`, not `blend`, so it does not clash with Tailwind's `bg-blend-*` utilities.
+Not in the Style Guide frame; found in the Figma code of the Service Card (ellipse 1, `mix-blend-mode: screen`, opacity 0.7). **Not used in code (decided by the designer):** ellipse 1 uses `secondary-500` instead, so there is no token for it.
 
 ## Gradients
 
