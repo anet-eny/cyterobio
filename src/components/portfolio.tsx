@@ -50,6 +50,7 @@ const products = [
  *
  * Figma: card 1235 × 572, text at x 117, vial 470 × 470 on the right.
  * Below lg: tabs wrap and the vial (max 280px) sits above the text.
+ * Tab hover: like the service cards but softer: glow (shadow 20px, primary-100 / 30 %) and a 2px lift.
  */
 export default function Portfolio() {
   const [active, setActive] = useState(0);
@@ -93,7 +94,7 @@ export default function Portfolio() {
               tabIndex={index === active ? 0 : -1}
               onClick={() => setActive(index)}
               onKeyDown={handleKeyDown}
-              className={`${heading3} cursor-pointer rounded-full border px-6 py-3 text-primary-100 outline-primary-100 focus-visible:outline-2 focus-visible:outline-offset-4 lg:py-4 ${
+              className={`${heading3} cursor-pointer rounded-full border px-6 py-3 text-primary-100 outline-primary-100 transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_0_20px] hover:shadow-primary-100/30 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:py-4 ${
                 index === active
                   ? "border-primary-100/60 bg-primary-500"
                   : "border-primary-300/60"
