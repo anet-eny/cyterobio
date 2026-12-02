@@ -45,7 +45,7 @@ export default function ServiceCard({
   return (
     <article
       style={style}
-      className="card-glow border-shine relative isolate rounded-[2.5rem] bg-neutral-800 p-6 shadow-[0_0_20px] shadow-primary-100/20 xl:p-10"
+      className="card-glow card-lines border-shine relative isolate rounded-[2.5rem] bg-neutral-800 p-6 shadow-[0_0_20px] shadow-primary-100/20 xl:p-10"
     >
       <div className="relative z-10">
         <h3 className={`${heading3Alt} leading-[1.3]!`}>{title}</h3>

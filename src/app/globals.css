@@ -162,6 +162,24 @@
   }
 }
 
+/* Horizontal line texture over the card background (seen in the Figma screenshots, no exact values):
+   1px primary-300 / 40 % line every 8px. ::after sits above the background and below the content
+   (content is z-10). The card needs position: relative and isolation: isolate. */
+@utility card-lines {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-primary-300) 40%, transparent) 0 1px,
+      transparent 1px 8px
+    );
+  }
+}
+
 @layer base {
   body {
     background-color: var(--color-neutral-900);
