@@ -114,13 +114,16 @@
 @utility card-glow {
   background-image:
     radial-gradient(
-      calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at calc(var(--e1-left) + var(--e1-w) / 2)
+      calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at
+        calc(var(--e1-left) + var(--e1-w) / 2)
         calc(var(--e1-top) + var(--e1-h) / 2),
-      color-mix(in oklab, var(--e1-color) var(--e1-alpha, 100%), transparent) 15%,
+      color-mix(in oklab, var(--e1-color) var(--e1-alpha, 100%), transparent)
+        15%,
       transparent
     ),
     radial-gradient(
-      calc(var(--e2-w) * 0.7) calc(var(--e2-h) * 0.7) at calc(var(--e2-left) + var(--e2-w) / 2)
+      calc(var(--e2-w) * 0.7) calc(var(--e2-h) * 0.7) at
+        calc(var(--e2-left) + var(--e2-w) / 2)
         calc(var(--e2-top) + var(--e2-h) / 2),
       var(--e2-color) 15%,
       transparent
@@ -144,18 +147,32 @@
     pointer-events: none;
     background-image:
       radial-gradient(
-        calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at calc(var(--e1-left) + var(--e1-w) / 2)
+        calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at
+          calc(var(--e1-left) + var(--e1-w) / 2)
           calc(var(--e1-top) + var(--e1-h) / 2),
-        color-mix(in oklab, var(--e1-color), var(--color-neutral-100) var(--e1-lighten, 0%)) 15%,
+        color-mix(
+            in oklab,
+            var(--e1-color),
+            var(--color-neutral-100) var(--e1-lighten, 0%)
+          )
+          15%,
         transparent
       ),
       radial-gradient(
-        calc(var(--e2-w) * 0.7) calc(var(--e2-h) * 0.7) at calc(var(--e2-left) + var(--e2-w) / 2)
+        calc(var(--e2-w) * 0.7) calc(var(--e2-h) * 0.7) at
+          calc(var(--e2-left) + var(--e2-w) / 2)
           calc(var(--e2-top) + var(--e2-h) / 2),
-        color-mix(in oklab, var(--e2-color), var(--color-neutral-100) var(--e2-lighten, 0%)) 15%,
+        color-mix(
+            in oklab,
+            var(--e2-color),
+            var(--color-neutral-100) var(--e2-lighten, 0%)
+          )
+          15%,
         transparent
       ),
-      linear-gradient(color-mix(in oklab, var(--color-neutral-100) 10%, transparent) 0 0);
+      linear-gradient(
+        color-mix(in oklab, var(--color-neutral-100) 10%, transparent) 0 0
+      );
     mask-image: linear-gradient(black 0 0), linear-gradient(black 0 0);
     mask-clip: content-box, border-box;
     mask-composite: exclude; /* Lightning CSS adds the -webkit- prefixes */
@@ -163,7 +180,7 @@
 }
 
 /* Horizontal line texture over the card background (seen in the Figma screenshots, no exact values):
-   1px primary-300 / 40 % line every 8px. ::after sits above the background and below the content
+   1px primary-300 / 25 % line every 8px. ::after sits above the background and below the content
    (content is z-10). The card needs position: relative and isolation: isolate. */
 @utility card-lines {
   &::after {
@@ -174,7 +191,7 @@
     pointer-events: none;
     background-image: repeating-linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--color-primary-300) 40%, transparent) 0 1px,
+      color-mix(in oklab, var(--color-primary-300) 25%, transparent) 0 1px,
       transparent 1px 8px
     );
   }
