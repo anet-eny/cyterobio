@@ -26,6 +26,9 @@
   --color-neutral-800: oklch(0.271 0.035 267.7); /* #1F2638 */
   --color-neutral-900: oklch(0.192 0.026 266.6); /* #0F1420 */
 
+  /* Card glow: Figma's rose "Blend" ellipse as it looks after blending (product card) */
+  --color-glow-mauve: oklch(0.534 0.064 307.7); /* #77638A */
+
   /* Gradients → classes bg-gradient-1, bg-gradient-2 */
   --background-image-gradient-1: linear-gradient(
     to top,
@@ -104,11 +107,12 @@
   }
 }
 
-/* Card ellipses (Figma: two blurred ellipses, blur 82). Shared by card-glow and border-shine.
+/* Card ellipses (Figma: blurred ellipses, blur 82). Shared by card-glow and border-shine.
    The card sets the variables, all in % of the card box (left/top = ellipse corner, as in Figma):
-     --e1-left, --e1-top, --e1-w, --e1-h, --e1-color   (same for --e2-*)
+     --e1-left, --e1-top, --e1-w, --e1-h, --e1-color   (same for --e2-*; --e3-* and --e4-* are optional)
      --e1-alpha    opacity of ellipse 1 in the background (default 100 %)
      --e1-lighten, --e2-lighten  how much neutral-100 is mixed into the ellipse in the border (default 0 %)
+     --e1-shine … --e4-shine     border color of the ellipse, replaces --eN-lighten (required for 3 and 4)
    No filter: blur() and no mix-blend-mode: each ellipse is a radial gradient 1.4× its Figma size,
    solid in the middle 15 %, then fading linearly to transparent (≈ the blurred edge). */
 @utility card-glow {
@@ -126,6 +130,20 @@
         calc(var(--e2-left) + var(--e2-w) / 2)
         calc(var(--e2-top) + var(--e2-h) / 2),
       var(--e2-color) 15%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--e3-w, 0%) * 0.7) calc(var(--e3-h, 0%) * 0.7) at
+        calc(var(--e3-left, 0%) + var(--e3-w, 0%) / 2)
+        calc(var(--e3-top, 0%) + var(--e3-h, 0%) / 2),
+      var(--e3-color, transparent) 15%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--e4-w, 0%) * 0.7) calc(var(--e4-h, 0%) * 0.7) at
+        calc(var(--e4-left, 0%) + var(--e4-w, 0%) / 2)
+        calc(var(--e4-top, 0%) + var(--e4-h, 0%) / 2),
+      var(--e4-color, transparent) 15%,
       transparent
     );
 }
@@ -150,10 +168,13 @@
         calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at
           calc(var(--e1-left) + var(--e1-w) / 2)
           calc(var(--e1-top) + var(--e1-h) / 2),
-        color-mix(
-            in oklab,
-            var(--e1-color),
-            var(--color-neutral-100) var(--e1-lighten, 0%)
+        var(
+            --e1-shine,
+            color-mix(
+              in oklab,
+              var(--e1-color),
+              var(--color-neutral-100) var(--e1-lighten, 0%)
+            )
           )
           15%,
         transparent
@@ -162,12 +183,29 @@
         calc(var(--e2-w) * 0.7) calc(var(--e2-h) * 0.7) at
           calc(var(--e2-left) + var(--e2-w) / 2)
           calc(var(--e2-top) + var(--e2-h) / 2),
-        color-mix(
-            in oklab,
-            var(--e2-color),
-            var(--color-neutral-100) var(--e2-lighten, 0%)
+        var(
+            --e2-shine,
+            color-mix(
+              in oklab,
+              var(--e2-color),
+              var(--color-neutral-100) var(--e2-lighten, 0%)
+            )
           )
           15%,
+        transparent
+      ),
+      radial-gradient(
+        calc(var(--e3-w, 0%) * 0.7) calc(var(--e3-h, 0%) * 0.7) at
+          calc(var(--e3-left, 0%) + var(--e3-w, 0%) / 2)
+          calc(var(--e3-top, 0%) + var(--e3-h, 0%) / 2),
+        var(--e3-shine, transparent) 15%,
+        transparent
+      ),
+      radial-gradient(
+        calc(var(--e4-w, 0%) * 0.7) calc(var(--e4-h, 0%) * 0.7) at
+          calc(var(--e4-left, 0%) + var(--e4-w, 0%) / 2)
+          calc(var(--e4-top, 0%) + var(--e4-h, 0%) / 2),
+        var(--e4-shine, transparent) 15%,
         transparent
       ),
       linear-gradient(
@@ -193,6 +231,26 @@
       to bottom,
       color-mix(in oklab, var(--color-primary-300) 25%, transparent) 0 1px,
       transparent 1px 8px
+    );
+  }
+}
+
+/* Soft dark diagonal band over the glow (Figma: blurred neutral-800 vector in the product card).
+   ::after with z-index -1 stays above the card background and below the content.
+   The card needs position: relative and isolation: isolate. */
+@utility card-band {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: linear-gradient(
+      116deg,
+      transparent 42%,
+      color-mix(in oklab, var(--color-neutral-800) 25%, transparent) 57% 65%,
+      transparent 80%
     );
   }
 }

@@ -29,9 +29,9 @@ Secondary has only 100, 500 and 700 (no 300).
 
 | Figma style | Hex     | oklch                  | Token |
 | ----------- | ------- | ---------------------- | ----- |
-| Blend       | #884157 | oklch(0.472 0.100 2.0) | none  |
+| Blend       | #884157 | oklch(0.472 0.100 2.0) | none (see `--color-glow-mauve`) |
 
-Not in the Style Guide frame; found in the Figma code of the Service Card (ellipse 1, `mix-blend-mode: screen`, opacity 0.7). **Not used in code (decided by the designer):** ellipse 1 uses `secondary-500` instead, so there is no token for it.
+Not in the Style Guide frame; found in the Figma code of the Service Card (ellipse 1, `mix-blend-mode: screen`, opacity 0.7). **Not used in code (decided by the designer):** the Service Card uses `secondary-500` instead. The Product Card uses `--color-glow-mauve` (#77638A, `oklch(0.534 0.064 307.7)`), the color the ellipse has in the screenshot after blending.
 
 ## Gradients
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type KeyboardEvent } from "react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { heading1, heading2, heading3, paragraph } from "@/lib/typography";
 
 const products = [
@@ -33,6 +33,70 @@ const products = [
     image: "/images/vial-pdgf.png",
   },
 ];
+
+/*
+ * Glow ellipses of the card (see card-glow and border-shine in globals.css), estimated from the
+ * Figma screenshot. x, y = center in % of the card. Sizes are lengths, not %, so the ellipses stay
+ * round on the tall, narrow mobile card (Chrome rejects % mixed with lengths in gradient radii).
+ * secondary-500 and accent-300 are mixed with a blue token, because Figma's blend mode softens them.
+ */
+const purple =
+  "color-mix(in oklab, var(--color-secondary-500), var(--color-primary-300))";
+
+const ellipses = [
+  // bottom left
+  {
+    x: "10%",
+    y: "97%",
+    w: "clamp(20rem, 43vw, 33rem)",
+    h: "clamp(20rem, 40vw, 29rem)",
+    color: "var(--color-glow-mauve)",
+    shine: "color-mix(in oklab, var(--color-secondary-100) 65%, transparent)",
+  },
+  // left
+  {
+    x: "0%",
+    y: "38%",
+    w: "clamp(18rem, 30vw, 23rem)",
+    h: "clamp(18rem, 35vw, 25rem)",
+    color: purple,
+    shine: "var(--color-secondary-100)",
+  },
+  // bottom right (before top right, so its color stays on top in the border)
+  {
+    x: "98%",
+    y: "78%",
+    w: "clamp(18rem, 34vw, 26rem)",
+    h: "clamp(18rem, 35vw, 26rem)",
+    color:
+      "color-mix(in oklab, var(--color-accent-300), var(--color-primary-500))",
+    shine:
+      "color-mix(in oklab, var(--color-accent-500), var(--color-neutral-100) 25%)",
+  },
+  // top right
+  {
+    x: "99%",
+    y: "17%",
+    w: "clamp(18rem, 35vw, 27rem)",
+    h: "clamp(18rem, 40vw, 29rem)",
+    color: purple,
+    shine: "var(--color-secondary-100)",
+  },
+];
+
+const cardStyle = Object.fromEntries(
+  ellipses.flatMap(({ x, y, w, h, color, shine }, index) => {
+    const name = `--e${index + 1}`;
+    return [
+      [`${name}-left`, `calc(${x} - ${w} / 2)`],
+      [`${name}-top`, `calc(${y} - ${h} / 2)`],
+      [`${name}-w`, w],
+      [`${name}-h`, h],
+      [`${name}-color`, color],
+      [`${name}-shine`, shine],
+    ];
+  }),
+) as CSSProperties;
 
 /*
  * Tabs pattern (WAI-ARIA, automatic activation): only the active tab is in the Tab order,
@@ -105,7 +169,10 @@ export default function Portfolio() {
           ))}
         </div>
 
-        <div className="mt-12 grid rounded-[2.5rem] border border-primary-300/40 bg-primary-500/20 p-6 sm:p-10 lg:mt-20 xl:py-16 xl:pr-16 xl:pl-28">
+        <div
+          style={cardStyle}
+          className="card-glow card-band border-shine relative isolate mt-12 grid rounded-[2.5rem] bg-primary-700 p-6 shadow-[0_0_20px] shadow-primary-100/20 sm:p-10 lg:mt-20 xl:py-16 xl:pr-16 xl:pl-28"
+        >
           {products.map((product, index) => (
             <div
               key={product.id}
@@ -128,15 +195,11 @@ export default function Portfolio() {
                 <dl className="mt-8 space-y-6">
                   <div>
                     <dt className={heading3}>Chain length</dt>
-                    <dd className={`${paragraph} text-neutral-300`}>
-                      {product.chainLength}
-                    </dd>
+                    <dd className={paragraph}>{product.chainLength}</dd>
                   </div>
                   <div>
                     <dt className={heading3}>Typical dissolution buffer</dt>
-                    <dd className={`${paragraph} text-neutral-300`}>
-                      {product.buffer}
-                    </dd>
+                    <dd className={paragraph}>{product.buffer}</dd>
                   </div>
                 </dl>
               </div>
