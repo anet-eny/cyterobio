@@ -5,7 +5,7 @@ import { heading3Alt, paragraph } from "@/lib/typography";
  * Figma: Service Card 392 × 270, padding ~40px, radius 40px, fill neutral-800,
  * shadow 0 0 20px primary-100 / 20 %.
  * Effects (see card-glow and border-shine in globals.css):
- * - ellipse 1 "rose": secondary-500 (Figma: "Blend" #884157, swapped by the designer), 360 × 241 px → 91.8 % × 89.3 % of the card,
+ * - ellipse 1 "rose": glow-mauve (Figma: "Blend" #884157 as it looks after blending), 360 × 241 px → 91.8 % × 89.3 % of the card,
  *   Figma blend screen + opacity 0.7 → 70 % alpha; in the border plus-lighter → lightened 50 %.
  * - ellipse 2 "blue": primary-700, 360 × 360 px → 91.8 % × 133.3 %; in the border lightened 40 %.
  * The border is bright only where the ellipses are (see border-shine).
@@ -33,7 +33,7 @@ export default function ServiceCard({
     "--e1-top": `${ellipses.rose[1]}%`,
     "--e1-w": "91.8%",
     "--e1-h": "89.3%",
-    "--e1-color": "var(--color-secondary-500)",
+    "--e1-color": "var(--color-glow-mauve)",
     "--e1-alpha": "70%",
     "--e1-lighten": "50%",
     "--e2-left": `${ellipses.blue[0]}%`,

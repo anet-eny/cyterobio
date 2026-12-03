@@ -26,7 +26,7 @@
   --color-neutral-800: oklch(0.271 0.035 267.7); /* #1F2638 */
   --color-neutral-900: oklch(0.192 0.026 266.6); /* #0F1420 */
 
-  /* Card glow: Figma's rose "Blend" ellipse as it looks after blending (product card) */
+  /* Card glow: Figma's rose "Blend" ellipse as it looks after blending (service and product cards) */
   --color-glow-mauve: oklch(0.534 0.064 307.7); /* #77638A */
 
   /* Gradients → classes bg-gradient-1, bg-gradient-2 */
