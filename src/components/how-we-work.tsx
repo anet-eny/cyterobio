@@ -21,6 +21,7 @@ import { heading2 } from "@/lib/typography";
 const steps = [
   {
     title: "Get in touch",
+    glow: { x: 100, y: 100 },
     text: "Tell us about your molecule and what you want to improve.",
     points: [
       "Your protein or enzyme and its application",
@@ -30,6 +31,7 @@ const steps = [
   },
   {
     title: "Confidentiality first",
+    glow: { x: 7, y: 8 },
     text: "We protect your IP and know-how from the very first exchange.",
     points: [
       "CDA signed before sharing details",
@@ -41,6 +43,7 @@ const steps = [
   },
   {
     title: "Feasibility analysis",
+    glow: { x: 65, y: 12 },
     text: "We run the first round of in silico analysis at no cost.",
     points: [
       "Review of your molecule",
@@ -51,6 +54,7 @@ const steps = [
   },
   {
     title: "Design & optimisation",
+    glow: { x: 35, y: 85 },
     text: "We engineer improved variants computationally and select the best candidates.",
     points: [
       "In silico design of stabilising modifications",
@@ -62,6 +66,7 @@ const steps = [
   },
   {
     title: "Expression & validation",
+    glow: { x: 78, y: 88 },
     text: "We produce the variants and confirm the improvement experimentally.",
     points: [
       "Expression in E. coli",
@@ -98,6 +103,7 @@ export default function HowWeWork() {
                   title={step.title}
                   text={step.text}
                   points={step.points}
+                  glow={step.glow}
                 />
               </li>
             ))}
