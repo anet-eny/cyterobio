@@ -271,6 +271,13 @@
 }
 
 @layer base {
+  /* Smooth scroll for the navbar links */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--color-neutral-900);
     color: var(--color-neutral-200);

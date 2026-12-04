@@ -38,7 +38,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-neutral-900 pb-section"
+      className="scroll-mt-section bg-neutral-900 pb-section"
     >
       <div className="container">
         <h2 id="services-heading" className={`${heading2} mx-auto uppercase`}>
