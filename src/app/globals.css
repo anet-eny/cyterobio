@@ -149,7 +149,9 @@
 }
 
 /* Gradient border + the same ellipses, visible only inside the border (Figma: border-ring mask).
-   ::before covers the card; the mask cuts out the content box, leaving a ring as thick as the padding.
+   ::before covers the card; the mask cuts out the padding box, leaving only the border.
+   A real border (not padding), because browsers round its width to whole device pixels, so edges and
+   corners are equally thick.
    The border is bright where the ellipses are (lightened ellipse colors); elsewhere only a faint
    neutral-100 / 10 % line stays, so the card edge never disappears. (Deviation from Figma's
    top → bottom white stroke, decided by the designer.)
@@ -160,9 +162,10 @@
     position: absolute;
     inset: 0;
     z-index: 20;
-    padding: 1.4px;
+    border: 1.5px solid transparent;
     border-radius: inherit;
     pointer-events: none;
+    background-origin: border-box;
     background-image:
       radial-gradient(
         calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at
@@ -212,7 +215,7 @@
         color-mix(in oklab, var(--color-neutral-100) 10%, transparent) 0 0
       );
     mask-image: linear-gradient(black 0 0), linear-gradient(black 0 0);
-    mask-clip: content-box, border-box;
+    mask-clip: padding-box, no-clip; /* border-box would smooth the outer edge twice: thin corners */
     mask-composite: exclude; /* Lightning CSS adds the -webkit- prefixes */
   }
 }
