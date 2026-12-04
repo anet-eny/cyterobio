@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Button from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 
@@ -27,7 +28,12 @@ export default function Navbar() {
   return (
     <header className="relative flex items-center justify-between bg-primary-700 px-5 py-5 lg:py-10 lg:pr-[max(24.5%,calc(50%-23rem))] lg:pl-14">
       {/* Logo height: 48px at 375px → 78px (Figma) at 1280px */}
-      <Logo className="h-[clamp(3rem,2.2232rem+3.3149vw,4.875rem)] w-auto shrink-0 text-primary-100" />
+      <Link
+        href="/"
+        className="shrink-0 rounded-md outline-primary-100 focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        <Logo className="h-[clamp(3rem,2.2232rem+3.3149vw,4.875rem)] w-auto text-primary-100" />
+      </Link>
 
       <nav aria-label="Main" className="mx-auto hidden lg:block">
         <ul className="flex gap-6 whitespace-nowrap xl:gap-10">
