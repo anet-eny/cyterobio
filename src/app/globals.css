@@ -109,10 +109,9 @@
 
 /* Card ellipses (Figma: blurred ellipses, blur 82). Shared by card-glow and border-shine.
    The card sets the variables, all in % of the card box (left/top = ellipse corner, as in Figma):
-     --e1-left, --e1-top, --e1-w, --e1-h, --e1-color   (same for --e2-* … --e4-*, which are optional)
+     --e1-left, --e1-top, --e1-w, --e1-h, --e1-color   (same for --e2-*, which is optional)
      --e1-alpha    opacity of ellipse 1 in the background (default 100 %)
      --e1-lighten, --e2-lighten  how much neutral-100 is mixed into the ellipse in the border (default 0 %)
-     --e1-shine … --e4-shine     border color of the ellipse, replaces --eN-lighten (required for 3 and 4)
    No filter: blur() and no mix-blend-mode: each ellipse is a radial gradient 1.4× its Figma size,
    solid in the middle 15 %, then fading linearly to transparent (≈ the blurred edge). */
 @utility card-glow {
@@ -130,20 +129,6 @@
         calc(var(--e2-left, 0%) + var(--e2-w, 0%) / 2)
         calc(var(--e2-top, 0%) + var(--e2-h, 0%) / 2),
       var(--e2-color, transparent) 15%,
-      transparent
-    ),
-    radial-gradient(
-      calc(var(--e3-w, 0%) * 0.7) calc(var(--e3-h, 0%) * 0.7) at
-        calc(var(--e3-left, 0%) + var(--e3-w, 0%) / 2)
-        calc(var(--e3-top, 0%) + var(--e3-h, 0%) / 2),
-      var(--e3-color, transparent) 15%,
-      transparent
-    ),
-    radial-gradient(
-      calc(var(--e4-w, 0%) * 0.7) calc(var(--e4-h, 0%) * 0.7) at
-        calc(var(--e4-left, 0%) + var(--e4-w, 0%) / 2)
-        calc(var(--e4-top, 0%) + var(--e4-h, 0%) / 2),
-      var(--e4-color, transparent) 15%,
       transparent
     );
 }
@@ -171,13 +156,10 @@
         calc(var(--e1-w) * 0.7) calc(var(--e1-h) * 0.7) at
           calc(var(--e1-left) + var(--e1-w) / 2)
           calc(var(--e1-top) + var(--e1-h) / 2),
-        var(
-            --e1-shine,
-            color-mix(
-              in oklab,
-              var(--e1-color),
-              var(--color-neutral-100) var(--e1-lighten, 0%)
-            )
+        color-mix(
+            in oklab,
+            var(--e1-color),
+            var(--color-neutral-100) var(--e1-lighten, 0%)
           )
           15%,
         transparent
@@ -186,29 +168,12 @@
         calc(var(--e2-w, 0%) * 0.7) calc(var(--e2-h, 0%) * 0.7) at
           calc(var(--e2-left, 0%) + var(--e2-w, 0%) / 2)
           calc(var(--e2-top, 0%) + var(--e2-h, 0%) / 2),
-        var(
-            --e2-shine,
-            color-mix(
-              in oklab,
-              var(--e2-color, transparent),
-              var(--color-neutral-100) var(--e2-lighten, 0%)
-            )
+        color-mix(
+            in oklab,
+            var(--e2-color, transparent),
+            var(--color-neutral-100) var(--e2-lighten, 0%)
           )
           15%,
-        transparent
-      ),
-      radial-gradient(
-        calc(var(--e3-w, 0%) * 0.7) calc(var(--e3-h, 0%) * 0.7) at
-          calc(var(--e3-left, 0%) + var(--e3-w, 0%) / 2)
-          calc(var(--e3-top, 0%) + var(--e3-h, 0%) / 2),
-        var(--e3-shine, transparent) 15%,
-        transparent
-      ),
-      radial-gradient(
-        calc(var(--e4-w, 0%) * 0.7) calc(var(--e4-h, 0%) * 0.7) at
-          calc(var(--e4-left, 0%) + var(--e4-w, 0%) / 2)
-          calc(var(--e4-top, 0%) + var(--e4-h, 0%) / 2),
-        var(--e4-shine, transparent) 15%,
         transparent
       ),
       linear-gradient(
@@ -218,6 +183,16 @@
     mask-clip: padding-box, no-clip; /* border-box would smooth the outer edge twice: thin corners */
     mask-composite: exclude; /* Lightning CSS adds the -webkit- prefixes */
   }
+}
+
+/* The border-shine ring for CardEllipses, where the ellipses are moving elements instead of gradients.
+   The mask stays still and cuts the children down to the border. The parent layer clips the outside. */
+@utility border-ring {
+  border: 1.5px solid
+    color-mix(in oklab, var(--color-neutral-100) 10%, transparent);
+  mask-image: linear-gradient(black 0 0), linear-gradient(black 0 0);
+  mask-clip: padding-box, no-clip;
+  mask-composite: exclude;
 }
 
 /* Horizontal line texture over the card background (seen in the Figma screenshots, no exact values):
@@ -267,6 +242,27 @@
 
 @utility float {
   animation: float 4s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Slow drift of the card ellipses around their position. Only transform is animated.
+   CardEllipses sets --drift-x, --drift-y, --drift-duration and --drift-delay for each ellipse. */
+@keyframes drift {
+  from {
+    transform: translate(calc(var(--drift-x) * -1), calc(var(--drift-y) * -1))
+      scale(0.9);
+  }
+  to {
+    transform: translate(var(--drift-x), var(--drift-y)) scale(1.1);
+  }
+}
+
+@utility drift {
+  animation: drift var(--drift-duration) ease-in-out var(--drift-delay) infinite
+    alternate;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;

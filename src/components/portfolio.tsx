@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent } from "react";
+import CardEllipses, { type CardEllipse } from "@/components/ui/card-ellipses";
 import { heading1, heading2, heading3, paragraph } from "@/lib/typography";
 
 const products = [
@@ -35,34 +36,25 @@ const products = [
 ];
 
 /*
- * Glow ellipses of the card (see card-glow and border-shine in globals.css), estimated from the
- * Figma screenshot. x, y = center in % of the card. Sizes are lengths, not %, so the ellipses stay
- * round on the tall, narrow mobile card (Chrome rejects % mixed with lengths in gradient radii).
+ * Glow ellipses of the card (see CardEllipses), estimated from the Figma screenshot.
+ * Sizes are lengths, not %, so the ellipses stay round on the tall, narrow mobile card.
  * secondary-500 and accent-300 are mixed with a blue token, because Figma's blend mode softens them.
  */
 const purple =
   "color-mix(in oklab, var(--color-secondary-500), var(--color-primary-300))";
 
-const ellipses = [
-  // bottom left
+const ellipses: CardEllipse[] = [
+  // top right
   {
-    x: "10%",
-    y: "97%",
-    w: "clamp(20rem, 43vw, 33rem)",
-    h: "clamp(20rem, 40vw, 29rem)",
-    color: "var(--color-glow-mauve)",
-    shine: "color-mix(in oklab, var(--color-secondary-100) 65%, transparent)",
-  },
-  // left
-  {
-    x: "0%",
-    y: "38%",
-    w: "clamp(18rem, 30vw, 23rem)",
-    h: "clamp(18rem, 35vw, 25rem)",
+    x: "99%",
+    y: "17%",
+    w: "clamp(18rem, 35vw, 27rem)",
+    h: "clamp(18rem, 40vw, 29rem)",
     color: purple,
     shine: "var(--color-secondary-100)",
+    drift: { x: -5, y: 6, duration: 11, delay: -2 },
   },
-  // bottom right (before top right, so its color stays on top in the border)
+  // bottom right (after top right, so its color stays on top in the border)
   {
     x: "98%",
     y: "78%",
@@ -72,31 +64,29 @@ const ellipses = [
       "color-mix(in oklab, var(--color-accent-300), var(--color-primary-500))",
     shine:
       "color-mix(in oklab, var(--color-accent-500), var(--color-neutral-100) 25%)",
+    drift: { x: -7, y: -4, duration: 14, delay: -8 },
   },
-  // top right
+  // left
   {
-    x: "99%",
-    y: "17%",
-    w: "clamp(18rem, 35vw, 27rem)",
-    h: "clamp(18rem, 40vw, 29rem)",
+    x: "0%",
+    y: "38%",
+    w: "clamp(18rem, 30vw, 23rem)",
+    h: "clamp(18rem, 35vw, 25rem)",
     color: purple,
     shine: "var(--color-secondary-100)",
+    drift: { x: 3, y: -6, duration: 9, delay: -5 },
+  },
+  // bottom left
+  {
+    x: "10%",
+    y: "97%",
+    w: "clamp(20rem, 43vw, 33rem)",
+    h: "clamp(20rem, 40vw, 29rem)",
+    color: "var(--color-glow-mauve)",
+    shine: "color-mix(in oklab, var(--color-secondary-100) 65%, transparent)",
+    drift: { x: 5, y: 2.5, duration: 12, delay: -3 },
   },
 ];
-
-const cardStyle = Object.fromEntries(
-  ellipses.flatMap(({ x, y, w, h, color, shine }, index) => {
-    const name = `--e${index + 1}`;
-    return [
-      [`${name}-left`, `calc(${x} - ${w} / 2)`],
-      [`${name}-top`, `calc(${y} - ${h} / 2)`],
-      [`${name}-w`, w],
-      [`${name}-h`, h],
-      [`${name}-color`, color],
-      [`${name}-shine`, shine],
-    ];
-  }),
-) as CSSProperties;
 
 /*
  * Tabs pattern (WAI-ARIA, automatic activation): only the active tab is in the Tab order,
@@ -106,7 +96,7 @@ const cardStyle = Object.fromEntries(
  * So the card is always as tall as the longest panel (no height jump when switching),
  * hidden panels are skipped by screen readers and Tab, and all three vials are laid out,
  * so lazy loading fetches them together when the card comes near the viewport.
- * Switching tabs cross-fades the two panels.
+ * Switching tabs cross-fades the two panels. CardEllipses sits outside them, so its motion never restarts.
  *
  * The product name never breaks at its hyphens (whitespace-nowrap).
  * The vial PNG is transparent on the left for 31.6 % of its width (≥ 116px from lg), so from lg it
@@ -171,9 +161,9 @@ export default function Portfolio() {
         </div>
 
         <div
-          style={cardStyle}
-          className="card-glow card-band border-shine relative isolate mt-12 grid rounded-[2.5rem] bg-primary-700 p-6 shadow-[0_0_20px] shadow-primary-100/20 sm:p-10 lg:mt-20 xl:py-16 xl:pr-16 xl:pl-28"
+          className="card-band relative isolate mt-12 grid rounded-[2.5rem] bg-primary-700 p-6 shadow-[0_0_20px] shadow-primary-100/20 sm:p-10 lg:mt-20 xl:py-16 xl:pr-16 xl:pl-28"
         >
+          <CardEllipses ellipses={ellipses} />
           {products.map((product, index) => (
             <div
               key={product.id}
