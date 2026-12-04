@@ -106,6 +106,7 @@ const cardStyle = Object.fromEntries(
  * So the card is always as tall as the longest panel (no height jump when switching),
  * hidden panels are skipped by screen readers and Tab, and all three vials are laid out,
  * so lazy loading fetches them together when the card comes near the viewport.
+ * Switching tabs cross-fades the two panels.
  *
  * The product name never breaks at its hyphens (whitespace-nowrap).
  * The vial PNG is transparent on the left for 31.6 % of its width (≥ 116px from lg), so from lg it
@@ -180,8 +181,8 @@ export default function Portfolio() {
               id={`panel-${product.id}`}
               aria-labelledby={`tab-${product.id}`}
               tabIndex={0}
-              className={`col-start-1 row-start-1 grid items-center gap-8 rounded-2xl outline-primary-100 focus-visible:outline-2 focus-visible:outline-offset-4 lg:grid-cols-[1fr_auto] ${
-                index === active ? "" : "invisible"
+              className={`col-start-1 row-start-1 grid items-center gap-8 rounded-2xl outline-primary-100 transition-[opacity,visibility] duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none lg:grid-cols-[1fr_auto] ${
+                index === active ? "" : "invisible opacity-0"
               }`}
             >
               <div>
