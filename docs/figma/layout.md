@@ -85,6 +85,7 @@ In Figma the Hero background is the `base` rounded-rectangle 1440 × 866 [M]; ot
   - The molecule is shifted right compared to Figma on request: from 800 px by 60 px at 1440 (left 356 instead of 296, scaled with the viewport), below 800 px its center is at 60 % instead of 50 %.
   - The subtitle uses Heading 3 (24 px, matches the 562 × 30 box) in `primary-100`.
   - The glow is 55 % of the molecule width (Figma ≈ 61 %), tuned visually with the designer.
+  - The four slowly moving background ellipses (product card colors) are not in Figma, added on request.
 
 ### 3. Our services (149:216)
 - Background `neutral-900` [D].

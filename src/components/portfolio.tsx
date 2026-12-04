@@ -38,11 +38,7 @@ const products = [
 /*
  * Glow ellipses of the card (see CardEllipses), estimated from the Figma screenshot.
  * Sizes are lengths, not %, so the ellipses stay round on the tall, narrow mobile card.
- * secondary-500 and accent-300 are mixed with a blue token, because Figma's blend mode softens them.
  */
-const purple =
-  "color-mix(in oklab, var(--color-secondary-500), var(--color-primary-300))";
-
 const ellipses: CardEllipse[] = [
   // top right
   {
@@ -50,7 +46,7 @@ const ellipses: CardEllipse[] = [
     y: "17%",
     w: "clamp(18rem, 35vw, 27rem)",
     h: "clamp(18rem, 40vw, 29rem)",
-    color: purple,
+    color: "var(--color-glow-purple)",
     shine: "var(--color-secondary-100)",
     drift: { x: -5, y: 6, duration: 11, delay: -2 },
   },
@@ -60,8 +56,7 @@ const ellipses: CardEllipse[] = [
     y: "78%",
     w: "clamp(18rem, 34vw, 26rem)",
     h: "clamp(18rem, 35vw, 26rem)",
-    color:
-      "color-mix(in oklab, var(--color-accent-300), var(--color-primary-500))",
+    color: "var(--color-glow-teal)",
     shine:
       "color-mix(in oklab, var(--color-accent-500), var(--color-neutral-100) 25%)",
     drift: { x: -7, y: -4, duration: 14, delay: -8 },
@@ -72,7 +67,7 @@ const ellipses: CardEllipse[] = [
     y: "38%",
     w: "clamp(18rem, 30vw, 23rem)",
     h: "clamp(18rem, 35vw, 25rem)",
-    color: purple,
+    color: "var(--color-glow-purple)",
     shine: "var(--color-secondary-100)",
     drift: { x: 3, y: -6, duration: 9, delay: -5 },
   },

@@ -26,8 +26,19 @@
   --color-neutral-800: oklch(0.271 0.035 267.7); /* #1F2638 */
   --color-neutral-900: oklch(0.192 0.026 266.6); /* #0F1420 */
 
-  /* Card glow: Figma's rose "Blend" ellipse as it looks after blending (service and product cards) */
+  /* Glow ellipses (cards, hero). Mauve: Figma's rose "Blend" ellipse as it looks after blending.
+     Purple and teal are mixed with a blue token, because Figma's blend mode softens them. */
   --color-glow-mauve: oklch(0.534 0.064 307.7); /* #77638A */
+  --color-glow-purple: color-mix(
+    in oklab,
+    var(--color-secondary-500),
+    var(--color-primary-300)
+  );
+  --color-glow-teal: color-mix(
+    in oklab,
+    var(--color-accent-300),
+    var(--color-primary-500)
+  );
 
   /* Gradients → classes bg-gradient-1, bg-gradient-2 */
   --background-image-gradient-1: linear-gradient(
@@ -248,8 +259,8 @@
   }
 }
 
-/* Slow drift of the card ellipses around their position. Only transform is animated.
-   CardEllipses sets --drift-x, --drift-y, --drift-duration and --drift-delay for each ellipse. */
+/* Slow drift of the glow ellipses around their position. Only transform is animated.
+   DriftingEllipses sets --drift-x, --drift-y, --drift-duration and --drift-delay for each ellipse. */
 @keyframes drift {
   from {
     transform: translate(calc(var(--drift-x) * -1), calc(var(--drift-y) * -1))
