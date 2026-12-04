@@ -255,6 +255,21 @@
   }
 }
 
+/* Slow up-and-down float for the molecule images (12px, 8s per cycle). */
+@keyframes float {
+  to {
+    translate: 0 -12px;
+  }
+}
+
+@utility float {
+  animation: float 4s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 @layer base {
   body {
     background-color: var(--color-neutral-900);

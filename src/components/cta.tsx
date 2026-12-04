@@ -31,7 +31,7 @@ export default function Cta() {
         height={1300}
         quality={90}
         sizes="(min-width: 1024px) min(72.36vw, 1042px), min(100vw, 640px)"
-        className="pointer-events-none mx-auto h-auto w-full max-w-160 lg:absolute lg:top-[min(3.33vw,3rem)] lg:left-0 lg:w-[min(72.36vw,65.125rem)] lg:max-w-none"
+        className="float pointer-events-none mx-auto h-auto w-full max-w-160 lg:absolute lg:top-[min(3.33vw,3rem)] lg:left-0 lg:w-[min(72.36vw,65.125rem)] lg:max-w-none"
       />
 
       <div className="container">

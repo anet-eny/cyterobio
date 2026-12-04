@@ -50,7 +50,7 @@ export default function Hero() {
             quality={90}
             sizes="(min-width: 800px) min(83vw, 1193px), min(115vw, 640px)"
             preload
-            className="relative h-auto w-full"
+            className="float relative h-auto w-full"
           />
         </div>
       </div>

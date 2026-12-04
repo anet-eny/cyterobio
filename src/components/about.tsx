@@ -58,7 +58,7 @@ export default function About() {
           height={2400}
           quality={90}
           sizes="(min-width: 1024px) min(72.5vw, 1044px), min(100vw, 640px)"
-          className="relative h-auto w-full"
+          className="float relative h-auto w-full"
         />
       </div>
     </section>
