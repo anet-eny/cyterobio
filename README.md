@@ -16,4 +16,4 @@ Built with Next.js 16, TypeScript, and Tailwind v4.
 
 ## View Project
 
-https://cyterobio.vercel.app
+https://cytero.vercel.app
