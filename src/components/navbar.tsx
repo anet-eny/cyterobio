@@ -14,6 +14,11 @@ const links = [
 const linkStyle =
   "rounded-md text-base text-primary-100 outline-primary-100 transition-colors duration-200 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none xl:text-lg";
 
+/* Mobile menu: when it opens, the items slide in from the left one after another
+   (@starting-style is the state they start from; the delay is set per item). */
+const menuItemStyle =
+  "transition-[opacity,translate] duration-300 ease-out starting:-translate-x-4 starting:opacity-0 motion-reduce:transition-none";
+
 /*
  * Figma: 1440 × 158, logo 265 × 78 at x 54 / y 40. Not in the container on purpose.
  * Links and the Contact button are not in Figma.
@@ -83,15 +88,22 @@ export default function Navbar() {
       >
         <nav aria-label="Main">
           <ul className="space-y-4">
-            {links.map((link) => (
-              <li key={link.href}>
+            {links.map((link, index) => (
+              <li
+                key={link.href}
+                className={menuItemStyle}
+                style={{ transitionDelay: `${index * 60}ms` }}
+              >
                 <a href={link.href} className={`${linkStyle} block py-1`}>
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="mt-6">
+          <div
+            className={`mt-6 ${menuItemStyle}`}
+            style={{ transitionDelay: `${links.length * 60}ms` }}
+          >
             <Button href="#contact" small>
               Contact
             </Button>
