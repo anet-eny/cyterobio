@@ -44,6 +44,12 @@ const ellipses = [
   },
 ];
 
+/* On page load the text panel fades in and the heading and subtitle slide in from the left,
+   one after the other (like the mobile menu items). The heading moves as a whole: transformed
+   lines inside it could break its gradient text (background-clip: text). */
+const slideIn =
+  "transition-[opacity,translate] duration-1000 ease-out starting:-translate-x-6 starting:opacity-0 motion-reduce:transition-none";
+
 /*
  * Figma (1440 frame): hero 866 high, text box at x 190 / y 43, 753 × 309.
  * Molecule: 1193 × 1193 at hero x 296 / y −240 (reaches up over the navbar and past the right edge).
@@ -76,14 +82,14 @@ export default function Hero() {
               with backdrop-filter sometimes disappears in Chrome after scroll or resize. */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 rounded-[2rem] bg-neutral-500/10 backdrop-blur-md"
+            className="absolute inset-0 -z-10 rounded-[2rem] bg-neutral-500/10 backdrop-blur-md transition-opacity duration-1000 ease-out starting:opacity-0 motion-reduce:transition-none"
           />
-          <h1 className={heading1Alt}>
+          <h1 className={`${heading1Alt} ${slideIn} delay-150`}>
             Let us design
             <br />
             your next molecule.
           </h1>
-          <p className={`${heading3} mt-6 text-primary-100`}>
+          <p className={`${heading3} ${slideIn} mt-6 text-primary-100 delay-400`}>
             We shape proteins around what your research needs.
           </p>
         </div>
