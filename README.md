@@ -1,36 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cytero Bio
 
-## Getting Started
+Landing page for a fictional B2B biotech company specialising in computationally designed protein engineering and stabilised recombinant growth factors (VEGF, TGF-β3, PDGF-BB) for research use.
 
-First, run the development server:
+Built with Next.js 16, TypeScript, and Tailwind v4.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Key Learnings
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Building a website with Claude Code — plan-first workflow (plan mode, approval, then code), one section per session and one commit per section, reviewing diffs before every commit
+- Writing rules for AI — CLAUDE.md as a context file with stack, naming conventions, token rules, responsive rules, and decisions made along the way; reusing conventions from an earlier project as a reference
+- Designing in Figma — building the desktop prototype with Auto Layout, color and text styles, reusable components, and card effects; learning what a design needs so it can be handed over to code
+- Building a design system — color palette in oklch, gradients as tokens, typography styles
+- 3D molecules and product visuals in Blender — modelling and rendering proteins and vials with Cycles, applying the label design as a texture on the vial model
+- Vector graphics in Affinity — drawing and cleaning up the logo, creating the vial label
+- Responsive SVG — dashed dividers and a connector line built as a single stretchable path with `preserveAspectRatio="none"` and `vector-effect: non-scaling-stroke`, so the dashes keep their size at any width
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## View Project
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+https://cyterobio.vercel.app
