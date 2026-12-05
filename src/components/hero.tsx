@@ -13,7 +13,7 @@ const ellipses = [
     w: size,
     h: size,
     color: "var(--color-glow-purple)",
-    drift: { x: -3, y: 3, duration: 16, delay: -5 },
+    drift: { x: -3, y: 3, duration: 9, delay: -3 },
   },
   // bottom right
   {
@@ -22,7 +22,7 @@ const ellipses = [
     w: size,
     h: size,
     color: "var(--color-glow-teal)",
-    drift: { x: -4, y: -2, duration: 20, delay: -13 },
+    drift: { x: -4, y: -2, duration: 11, delay: -7 },
   },
   // left
   {
@@ -31,7 +31,7 @@ const ellipses = [
     w: size,
     h: size,
     color: "var(--color-glow-purple)",
-    drift: { x: 3, y: -3, duration: 14, delay: -8 },
+    drift: { x: 3, y: -3, duration: 8, delay: -4 },
   },
   // bottom center
   {
@@ -40,7 +40,7 @@ const ellipses = [
     w: size,
     h: size,
     color: "var(--color-glow-mauve)",
-    drift: { x: 4, y: 1.5, duration: 18, delay: -3 },
+    drift: { x: 4, y: 1.5, duration: 10, delay: -2 },
   },
 ];
 
