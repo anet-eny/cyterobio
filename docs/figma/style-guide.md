@@ -12,18 +12,19 @@ Source: Figma file `XLGAVtqgKObNCMSEj3M4rp`, node `184:211` (Style Guide). Read 
 | CB Primary 700   | #3B486D | oklch(0.407 0.065 268.7) | `--color-primary-700`   |
 | CB Secondary 100 | #D2CAEA | oklch(0.855 0.045 296.9) | `--color-secondary-100` |
 | CB Secondary 500 | #5C4D8B | oklch(0.464 0.099 293.3) | `--color-secondary-500` |
-| CB Secondary 700 | #3D335D | oklch(0.352 0.072 293.3) | `--color-secondary-700` |
+| CB Secondary 700 | #3D335D | oklch(0.352 0.072 293.3) | – (not in code)        |
 | CB Accent 300    | #4D7C8B | oklch(0.558 0.056 220.2) | `--color-accent-300`    |
 | CB Accent 500    | #1A8F84 | oklch(0.587 0.098 185.0) | `--color-accent-500`    |
-| CB Accent 700    | #10665E | oklch(0.461 0.077 185.1) | `--color-accent-700`    |
+| CB Accent 700    | #10665E | oklch(0.461 0.077 185.1) | – (not in code)        |
 | CB Neutral 100   | #ECEFF5 | oklch(0.952 0.009 264.5) | `--color-neutral-100`   |
 | CB Neutral 200   | #D5D9E3 | oklch(0.885 0.014 268.5) | `--color-neutral-200`   |
-| CB Neutral 300   | #A3AABB | oklch(0.738 0.026 267.9) | `--color-neutral-300`   |
+| CB Neutral 300   | #A3AABB | oklch(0.738 0.026 267.9) | – (not in code)        |
 | CB Neutral 500   | #6B7388 | oklch(0.556 0.034 268.8) | `--color-neutral-500`   |
 | CB Neutral 800   | #1F2638 | oklch(0.271 0.035 267.7) | `--color-neutral-800`   |
 | CB Neutral 900   | #0F1420 | oklch(0.192 0.026 266.6) | `--color-neutral-900`   |
 
 Secondary has only 100, 500 and 700 (no 300).
+Secondary 700, Accent 700 and Neutral 300 are not used on the page, so they have no token in `globals.css`.
 
 ### Blend (found in the Figma code)
 
@@ -110,8 +111,8 @@ No spacing styles in the Style Guide. Take spacing from the section designs and 
 | ------------------------------- | ----------------------------------------- |
 | Divider, Divider 2 stroke       | `primary-700` (#3B486D)                   |
 | Workflow connector stroke       | `secondary-100` (#D2CAEA)                 |
-| Navbar logo (`logo.svg`)        | `primary-100` (#ACBEF1), via `currentColor` |
-| Footer logo (`logo-footer.svg`) | `primary-500` (#4D5D8B), via `currentColor` |
+| Navbar logo (`ui/logo.tsx`)     | `primary-100` (#ACBEF1), via `currentColor` |
+| Footer logo (`ui/logo-mark.tsx`) | `primary-500` (#4D5D8B), via `currentColor` |
 
 ## Discrepancies found
 

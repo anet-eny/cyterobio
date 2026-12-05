@@ -11,17 +11,14 @@
   /* Secondary */
   --color-secondary-100: oklch(0.855 0.045 296.9); /* #D2CAEA */
   --color-secondary-500: oklch(0.464 0.099 293.3); /* #5C4D8B */
-  --color-secondary-700: oklch(0.352 0.072 293.3); /* #3D335D */
 
   /* Accent */
   --color-accent-300: oklch(0.558 0.056 220.2); /* #4D7C8B */
   --color-accent-500: oklch(0.587 0.098 185); /* #1A8F84 */
-  --color-accent-700: oklch(0.4611 0.0767 185.14); /* #10665E */
 
   /* Neutral */
   --color-neutral-100: oklch(0.952 0.009 264.5); /* #ECEFF5 */
   --color-neutral-200: oklch(0.885 0.014 268.5); /* #D5D9E3 */
-  --color-neutral-300: oklch(0.738 0.026 267.9); /* #A3AABB */
   --color-neutral-500: oklch(0.556 0.034 268.8); /* #6B7388 */
   --color-neutral-800: oklch(0.271 0.035 267.7); /* #1F2638 */
   --color-neutral-900: oklch(0.192 0.026 266.6); /* #0F1420 */
